@@ -16,7 +16,7 @@ Terraform provider for managing [Peakhour](https://www.peakhour.io) CDN and edge
 ## Requirements
 
 - [Terraform](https://www.terraform.io/downloads.html) >= 1.0
-- [Go](https://go.dev/doc/install) >= 1.26.7 (for development)
+- [Go](https://go.dev/doc/install) >= 1.26.11 (for development)
 
 ## Installation
 
