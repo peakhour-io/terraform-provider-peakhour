@@ -350,11 +350,11 @@ func TestPublicGuidesMatchReleaseToolingAndProviderSurface(t *testing.T) {
 	jenkins := readRepositoryFile(t, "Jenkinsfile")
 	projectSummary := readRepositoryFile(t, "PROJECT_SUMMARY.md")
 
-	requireContains(t, readme, "Go](https://go.dev/doc/install) >= 1.26.7")
-	requireContains(t, quickstart, "Go 1.26.7+")
+	requireContains(t, readme, "Go](https://go.dev/doc/install) >= 1.26.11")
+	requireContains(t, quickstart, "Go 1.26.11+")
 	requireContains(t, distribution, ".tar.xz", ".goreleaser.yml", "publication-checklist.md")
-	requireContains(t, jenkins, "defaultValue: '1.26.7'")
-	requireContains(t, projectSummary, "terraform-plugin-framework` v1.19.0", "37 Resources", "33 stateful resources", "Go 1.26.7+")
+	requireContains(t, jenkins, "defaultValue: '1.26.11'")
+	requireContains(t, projectSummary, "terraform-plugin-framework` v1.19.0", "37 Resources", "33 stateful resources", "Go 1.26.11+")
 	for _, nonexistent := range []string{"peakhour_tls_acme", "peakhour_bulk_redirect`", "peakhour_cdn_purge`"} {
 		if strings.Contains(betaGuide, nonexistent) {
 			t.Errorf("BETA_TESTER_GUIDE.md advertises nonexistent resource %s", nonexistent)

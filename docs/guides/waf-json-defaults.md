@@ -1,3 +1,8 @@
+---
+page_title: "WAF custom-rule JSON defaults"
+description: "Understand how the provider compares WAF custom-rule JSON with API schema defaults."
+---
+
 # WAF custom-rule JSON defaults
 
 The provider compares `peakhour_rp_waf_custom_rule.rules_json`, `action_json`,

@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-1. Go 1.26.7+ installed
+1. Go 1.26.11+ installed
 2. Terraform 1.0+ installed
 3. Peakhour API key
 
