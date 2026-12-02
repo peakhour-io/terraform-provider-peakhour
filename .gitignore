@@ -10,9 +10,16 @@ go.work.sum
 
 .terraform/
 .terraform.lock.hcl
-terraform.tfstate
-terraform.tfstate.backup
+*.tfstate
+*.tfstate.*
 *.tfvars
+*.tfvars.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*-private.asc
 crash.log
 crash.*.log
 override.tf
@@ -21,6 +28,12 @@ override.tf.json
 *_override.tf.json
 .terraformrc
 terraform.rc
+terraform.tfrc
+
+/NOTES.md
+/docs/plans/
+/docs/superpowers/
+/scripts/verify-stable-json-contract.py
 
 dist/
 terraform-provider-peakhour

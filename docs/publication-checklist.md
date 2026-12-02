@@ -39,7 +39,9 @@ grant credentials, or publish a release.
 - Create the approved tag at that commit and push it to the `github` remote.
 - From a clean checkout of the tag, install GoReleaser v2.18.0, export
   `GITHUB_TOKEN` and `GPG_FINGERPRINT`, and run
-  `scripts/release-local.sh <tag>`. The script reruns the quality gates and must
+  `scripts/release-local.sh <tag>`. To include an additional local check, set
+  `PEAKHOUR_RELEASE_CHECK` to the path of its executable. The script reruns the
+  quality gates and must
   produce a draft GitHub Release with platform ZIP archives, the renamed
   protocol manifest, `SHA256SUMS`, and a detached binary GPG signature. The
   script verifies those local production assets before finalizing the draft.

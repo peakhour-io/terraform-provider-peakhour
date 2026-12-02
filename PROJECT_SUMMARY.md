@@ -4,8 +4,6 @@
 
 Native Terraform provider for Peakhour CDN and edge security platform, built using HashiCorp's official Terraform Plugin Framework.
 
-**Location:** `/path/to/terraform-provider-peakhour`
-
 ## What Was Built
 
 ### Core Components
@@ -141,7 +139,6 @@ resource "peakhour_origin_pool" "backend" {
 
 ```bash
 # Build
-cd /path/to/terraform-provider-peakhour
 make build
 
 # Test locally

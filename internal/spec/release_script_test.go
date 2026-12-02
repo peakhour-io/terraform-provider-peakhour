@@ -92,8 +92,8 @@ printf 'validate|github_token=%s\n' "${GITHUB_TOKEN:+set}" >>"$RELEASE_TEST_LOG"
 	writeExecutable(t, filepath.Join(root, "scripts", "verify-release-assets.sh"), `#!/usr/bin/env bash
 printf 'verify|required=%s|github_token=%s\n' "${REQUIRE_SIGNATURE:-0}" "${GITHUB_TOKEN:+set}" >>"$RELEASE_TEST_LOG"
 `)
-	writeExecutable(t, filepath.Join(root, "scripts", "verify-stable-json-contract.py"), `#!/usr/bin/env bash
-printf 'stable-contract %s|github_token=%s\n' "$*" "${GITHUB_TOKEN:+set}" >>"$RELEASE_TEST_LOG"
+	writeExecutable(t, filepath.Join(root, "check-release"), `#!/usr/bin/env bash
+printf 'release-check %s|github_token=%s\n' "$*" "${GITHUB_TOKEN:+set}" >>"$RELEASE_TEST_LOG"
 [[ "${MOCK_CONTRACT_FAILURE:-0}" != 1 ]]
 `)
 
@@ -102,6 +102,7 @@ printf 'stable-contract %s|github_token=%s\n' "$*" "${GITHUB_TOKEN:+set}" >>"$RE
 		"RELEASE_TEST_LOG="+logPath,
 		"GITHUB_TOKEN=test-token",
 		"GPG_FINGERPRINT=ABCDEF",
+		"PEAKHOUR_RELEASE_CHECK="+filepath.Join(root, "check-release"),
 	)
 	environment = append(environment, overrides...)
 	return root, logPath, environment

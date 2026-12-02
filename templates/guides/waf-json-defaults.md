@@ -68,5 +68,3 @@ diff rather than guessing equivalence. It is not a replacement for API validatio
 
 API/schema version skew may expose additional differences or repeated plans. Verify
 the deployed API defaults and update the bundled schema before relaxing comparison.
-Use `make test-waf-defaults-contract` to check the sibling API source; that check
-does not prove deployment or live endpoint behavior.

@@ -1,6 +1,6 @@
 SHELL := /usr/bin/env bash
 
-.PHONY: build install test testacc test-stable-contract clean fmt vet lint generate onboard dist dist-clean dist-mirror \
+.PHONY: build install test testacc clean fmt vet lint generate onboard dist dist-clean dist-mirror \
         build-linux build-linux-arm64 build-darwin build-darwin-arm64 build-windows build-all \
         beta-bundle
 
@@ -52,13 +52,6 @@ test:
 
 testacc:
 	TF_ACC=1 go test ./... -run '^TestAcc' -v -timeout 60m
-
-test-stable-contract:
-	scripts/verify-stable-json-contract.py "$${PEAKHOUR_API_CHECKOUT:-/path/to/api-checkout}"
-
-.PHONY: test-waf-defaults-contract
-test-waf-defaults-contract:
-	python3 scripts/verify-stable-json-contract.py --defaults "$${PEAKHOUR_API_CHECKOUT:-/path/to/api-checkout}"
 
 fmt:
 	go fmt ./...

@@ -11,7 +11,6 @@
 ### 1. Build the Provider
 
 ```bash
-cd /path/to/terraform-provider-peakhour
 make build
 ```
 
@@ -30,7 +29,7 @@ cp terraform-provider-peakhour ~/.terraform.d/plugins/registry.terraform.io/peak
 
 ### 3. Configure Local Development
 
-Create `~/.terraformrc`:
+Create `~/.terraformrc` and substitute the absolute path to your provider checkout:
 
 ```hcl
 provider_installation {
